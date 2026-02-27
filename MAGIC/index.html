@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lionel Messi Particle Morph</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: 'Arial', sans-serif; }
+        #ui { position: absolute; top: 20px; left: 20px; color: #fff; pointer-events: none; z-index: 10; }
+        .label { color: #75DAFF; font-weight: bold; font-size: 1.5em; text-transform: uppercase; }
+        #v-container { position: absolute; bottom: 20px; right: 20px; width: 160px; height: 120px; border-radius: 10px; border: 2px solid #75DAFF; overflow: hidden; transform: scaleX(-1); }
+        video { width: 100%; height: 100%; object-fit: cover; }
+    </style>
+</head>
+<body>
+
+    <div id="ui">
+        <div class="label">MESSI #10 ENGINE</div>
+        <p>✌️ <b>Victory Sign:</b> Assemble Messi Dummy<br>
+           🖐️ <b>Open Palm:</b> Scatter System</p>
+        <p id="gesture-text" style="color: #FFD700;">Waiting for gesture...</p>
+    </div>
+
+    <div id="v-container"><video id="video" autoplay playsinline></video></div>
+
+    <script type="importmap">
+        { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", 
+          "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { MeshSurfaceSampler } from 'three/addons/math/MeshSurfaceSampler.js';
+        import { HandLandmarker, FilesetResolver } from "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0";
+
+        let scene, camera, renderer, particles, geometry;
+        let handLandmarker, video = document.getElementById('video');
+        const PARTICLE_COUNT = 15000;
+        let targetPos = new Float32Array(PARTICLE_COUNT * 3);
+        let morphMode = false;
+
+        async function init() {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.set(0, 1.5, 6);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            document.body.appendChild(renderer.domElement);
+
+            // 1. Create a "Messi Dummy" Shape using primitive Mesh sampling
+            const messiGroup = new THREE.Group();
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.5, 2.5, 12)); body.position.y = 1.5;
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 12)); head.position.y = 3.1;
+            const legL = new THREE.Mesh(new THREE.BoxGeometry(0.3, 2, 0.3)); legL.position.set(-0.3, 0, 0);
+            const legR = legL.clone(); legR.position.x = 0.3;
+            messiGroup.add(body, head, legL, legR);
+
+            // 2. Sample target positions from these meshes
+            let sampleIndex = 0;
+            messiGroup.children.forEach(mesh => {
+                const sampler = new MeshSurfaceSampler(mesh).build();
+                const tempV = new THREE.Vector3();
+                const share = Math.floor(PARTICLE_COUNT / messiGroup.children.length);
+                for(let i=0; i<share; i++) {
+                    sampler.sample(tempV);
+                    tempV.applyMatrix4(mesh.matrixWorld);
+                    targetPos[sampleIndex*3] = tempV.x;
+                    targetPos[sampleIndex*3+1] = tempV.y;
+                    targetPos[sampleIndex*3+2] = tempV.z;
+                    sampleIndex++;
+                }
+            });
+
+            // 3. Setup Particles
+            geometry = new THREE.BufferGeometry();
+            const pos = new Float32Array(PARTICLE_COUNT * 3);
+            const colors = new Float32Array(PARTICLE_COUNT * 3);
+            for(let i=0; i<PARTICLE_COUNT; i++) {
+                pos[i*3] = (Math.random()-0.5)*20;
+                pos[i*3+1] = (Math.random()-0.5)*20;
+                pos[i*3+2] = (Math.random()-0.5)*20;
+                
+                // Argentina Albiceleste Colors (Sky Blue & White)
+                const isBlue = Math.random() > 0.5;
+                colors[i*3] = isBlue ? 0.46 : 1; 
+                colors[i*3+1] = isBlue ? 0.85 : 1;
+                colors[i*3+2] = isBlue ? 1 : 1;
+            }
+            geometry.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+            geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            particles = new THREE.Points(geometry, new THREE.PointsMaterial({ size: 0.035, vertexColors: true, transparent: true, opacity: 0.8 }));
+            scene.add(particles);
+
+            // 4. MediaPipe Hand Tracking
+            const vision = await FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.0/wasm");
+            handLandmarker = await HandLandmarker.createFromOptions(vision, {
+                baseOptions: { modelAssetPath: `https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task`, delegate: "GPU" },
+                runningMode: "VIDEO"
+            });
+
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            video.srcObject = stream;
+            animate();
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            if (video.readyState >= 2) {
+                const res = handLandmarker.detectForVideo(video, performance.now());
+                if (res.landmarks && res.landmarks[0]) {
+                    const l = res.landmarks[0];
+                    // Victory sign logic
+                    morphMode = (l[8].y < l[6].y && l[12].y < l[10].y && l[16].y > l[14].y);
+                    document.getElementById('gesture-text').innerText = morphMode ? "MESSI ASSEMBLING..." : "FLOATING MODE";
+                }
+            }
+
+            const p = geometry.attributes.position.array;
+            for(let i=0; i<PARTICLE_COUNT*3; i++) {
+                if(morphMode) {
+                    p[i] += (targetPos[i] - p[i]) * 0.08; // Morph speed
+                } else {
+                    p[i] += (Math.random()-0.5) * 0.02; // Idle drift
+                }
+            }
+            geometry.attributes.position.needsUpdate = true;
+            particles.rotation.y += 0.005;
+            renderer.render(scene, camera);
+        }
+
+        init();
+    </script>
+</body>
+</html>

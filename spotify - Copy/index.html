@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muniverse</title>
+    <link rel="shortcut icon" href="image/favicon.png" type="image/x-">
+    <script src="js/script.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="left">
+            <div class="box0"> <img class="cross" src="image/cross.svg">
+                <div class="spotifylogo flex"><img id="splogo" style="filter:none;width: 45px;" src="image/favicon.png"
+                        alt="spotify">Muniverse</div>
+                <div class="homelogo flex"><img src="image/home.svg" alt="">Home</div>
+                <div class="searchlogo flex"><img src="image/search.svg" alt=""><input type="text" name="search"
+                        id="search" placeholder="Search"></div>
+            </div>
+            <div class="box1">
+                <h1><img src="image/libraries.svg" alt=""> Library</h1>
+                <div class="songlist">
+                    <ul> </ul>
+                </div>
+            </div>
+        </div>
+        <div class="right">
+            <div class="library">
+                <div class="navbar flex">
+                    <div class="menuimg" style="display: flex;align-items: center;gap: 1rem;">
+                        <div class="menu"><img src="image/menu.svg" alt=""></div>
+                        <div class="mulogo" id="splogo"><img src="image/favicon.png" style="width: 35px;filter:none;">
+                        </div>
+                    </div>
+
+                    <div class="np1"> </div>
+                    <div class="np2 flex"> <button class="signup">Sign Up</button> <button class="login">Log in</button>
+                    </div>
+                </div>
+            </div>
+            <div class="box2">
+                <div class="spotifyplaylist">
+                    <h1>Song Playlists</h1>
+                    <div class="cards flex"> </div>
+                </div>
+                <div class="footer flex">
+                    <div class="songdetail">
+                        <div class="songinfo">Song name</div>
+                        <div class="songtime"></div>
+                    </div>
+                    <div class="button flex" style="position: relative;width: 100%;justify-content: center;"> <img
+                            class="volume" src="image/volume.svg" style="position: absolute;left:0;" alt="volume">
+                        <div style="position: absolute;left:5%;" class="range"><input id="myrange" type="range"></div>
+                        <div><img id="previous" src="image/previous.svg"></div>
+                        <div><img id="play" src="image/play.svg" alt="play"></div>
+                        <div><img id="next" src="image/next.svg" alt="next"></div>
+                    </div>
+                    <div class="seekbaar flex">
+                        <div class="baar">
+                            <div class="circle"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="credit">
+                    Made with ❤️ by - Piyush Maurya
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

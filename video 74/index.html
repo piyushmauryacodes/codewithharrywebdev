@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .box, .box2{
+    width: 405px;
+    height: 45px;
+    background-color: rgb(185, 173, 198);
+    border: 2px solid black;
+    margin: 5px;
+    padding: 10px;
+    }
+</style>
+<body>
+    <div class="container">
+        <h1>hey my name is piyush maurya</h1>
+        <button id="bttn">click to show my age</button>
+        <h2>keyborad event tutorial</h2>
+        <button id="btn1">hover mouse and press any key on keyboard</button>
+        <script src="script.js"></script>
+    </div>
+    <div class="box">hey i am a color changing box with random color.. <br> i have made by using <B>set time interval function</B>
+    </div>
+    <div class="box2">hey i am a color changing box with random color.. <br> i have made by using <B>SET TIME OUT  function</B>
+    </div>
+    <script>
+        function getrandomcolor(){
+            let val1=Math.ceil(Math.random()*256);
+            let val2=Math.ceil(Math.random()*256);
+            let val3=Math.ceil(Math.random()*256);
+            return `rgb(${val1},${val2},${val3})`
+        }
+        let a=setInterval(()=>{
+            document.querySelector(".box").style.backgroundColor=getrandomcolor();
+        },1000);
+        console.log(a)
+        let b=setTimeout(()=>{
+            document.querySelector(".box2").style.backgroundColor=getrandomcolor();
+        },5000);
+        console.log(a)
+    </script>
+</body>
+</html>

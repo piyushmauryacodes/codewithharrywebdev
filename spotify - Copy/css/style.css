@@ -1,0 +1,560 @@
+:root {
+    --bg-gradient-start: #1c2331;
+    --bg-gradient-end: #111;
+    --surface-color: rgba(255, 255, 255, 0.05);
+    --surface-hover: rgba(255, 255, 255, 0.1);
+    --primary-accent: #DA22FF;
+    --secondary-accent: #8e44ad;
+    --text-primary: #f0f0f0;
+    --text-secondary: #a0a0a0;
+    --shadow-color: rgba(218, 34, 255, 0.4);
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+.container {
+    display: flex;
+    gap: 10px;
+    height: 100vh;
+    padding: 8px;
+}
+
+.box0 {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    gap: 25px;
+    display: flex;
+    flex-direction: column;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    font-weight: 800;
+    font-family: monospace;
+}
+
+.box0 img,
+.box1>h1>img {
+    width: 30px;
+}
+
+.spotifylogo {
+    font-size: 20px;
+}
+
+.left {
+    width: 25vw;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.cross {
+    display: none;
+}
+
+.box1 {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.05);
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.box1 h1 {
+    background-color: #8e44ad;
+    border-radius: 10px;
+    padding: 0px 5px;
+    border: 1px solid #817088 ;
+    font-weight: 800;
+    position: sticky;
+    top: 0px;
+    background-color:rgba(255, 255, 255, rgba(255, 255, 255, 0.05));
+}
+
+.box1 ul li {
+    gap: 50px;
+    border-radius: 5px;
+    padding: 10px 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
+    list-style: none;
+    overflow: hidden;
+    font-weight: 800;
+}
+
+.box1 ul li:hover {
+    background-color: var(--surface-hover);
+    transition: all .2s ease-in-out;
+}
+
+.songlist {
+    width: 90%;
+}
+
+.info {
+    min-width: 125px;
+    width: 300px;
+    overflow: hidden;
+}
+
+.info>div {
+    margin-top: 10px;
+    height: 1.3rem;
+    overflow: hidden;
+}
+
+.info>div:last-child {
+    font-size: 10px;
+    font-weight: 400;
+}
+
+.info>:nth-child(2) {
+    height: .8rem;
+    overflow: hidden;
+    color: #a0a0a0;
+}
+
+.right {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.songdetail {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.button {
+    display: flex;
+    gap: 20px;
+}
+
+.library {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+}
+
+.library .navbar {
+    justify-content: space-between;
+    height: 100%;
+}
+
+.menu img,
+.menuimg div:last-child {
+    display: none;
+}
+
+.np2 {
+    gap: 20px;
+    padding: 5px;
+}
+
+button {
+    background-color: white;
+    width: 7rem;
+    border-radius: 30px;
+    border: none;
+    color: rgb(17, 16, 16);
+    padding: 10px;
+    cursor: pointer;
+    transition: .1s all;
+    font-weight: 900;
+
+}
+
+.signup:hover,
+.login:hover {
+    width: 7.2rem;
+    box-shadow: 0 0 10px 2px rgb(97, 94, 94);
+    font-size: 15px;
+}
+
+.login {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 2px solid var(--text-secondary);
+}
+
+.signup {
+    background-image: linear-gradient(to right, #DA22FF, #8e44ad);
+    color: white;
+    font-weight: 900;
+
+}
+
+.box2 {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    background-color: rgba(255, 255, 255, 0.05);
+    align-items: center;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.spotifyplaylist>h1 {
+
+    font-weight: 900;
+}
+
+
+.spotifyplaylist {
+    width: 100%;
+    min-height: 10%;
+    height: 100%;
+}
+
+.cards {
+    padding: 10px;
+    width: 100%;
+    flex-wrap: wrap;
+    overflow: scroll;
+    align-items: flex-start;
+    gap: 20px;
+    height: 90%;
+}
+
+.card1 {
+    padding: 20px;
+    background-color: #181717;
+    width: 200px;
+    height: 320px;
+    max-width: 200px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border-radius: 15px;
+}
+
+.card1>h2,
+p {
+    margin: 10px 0px;
+    font-weight: 900;
+}
+
+.card1 p {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size: 15px;
+    color: #807b7b;
+    font-weight: 800;
+}
+
+.card1 img:first-child {
+    position: absolute;
+    translate: 10px 20px;
+}
+
+.card1 img:nth-child(2) {
+    filter: none;
+    width: 100%;
+    height: 170px;
+    border-radius: 20px;
+
+}
+
+.footer {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.449);
+    justify-content: center;
+    flex-direction: column;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    z-index: 3;
+
+}
+
+
+.seekbaar {
+    width: 100%;
+    height: 10px;
+    justify-content: center;
+}
+
+.baar {
+    width: 95%;
+    height: 5px;
+    display: flex;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.circle {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    background-color: var(--primary-accent);
+    border-radius: 10px;
+    left: 0%;
+    transition: left 0.5s;
+}
+
+.songinfo {
+    width: 400px;
+    overflow: hidden;
+    height: 17px;
+}
+
+.button>div>img {
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    background-color: #d9d7d7;
+    border-radius: 20px;
+    transition: all .2s ease-in-out;
+
+}
+
+#myrange {
+    display: none;
+}
+
+.button>div>img:hover {
+    box-shadow: 0 0 15px .2px rgb(0, 0, 0);
+}
+
+* {
+    transition: all .4s ease-in-out;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #000;
+    background-image: radial-gradient(ellipse at top, var(--bg-gradient-start), var(--bg-gradient-end));
+    overflow: hidden;
+}
+
+.flex {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+}
+
+
+#greenplay {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    transform: translateY(-80px) translateX(-20px);
+    opacity: 0;
+    border-radius: 20px;
+    transition: all .3s ease-in-out;
+}
+
+.card1:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 20px .5px rgb(60, 60, 60);
+    transition: 0.4s ease;
+}
+
+.card1:hover #greenplay {
+    transform: translateY(-130px) translateX(-20px);
+    opacity: 1;
+    z-index: 3;
+}
+
+#greenplay:hover {
+    box-shadow: 0 0 15px .2px rgb(227, 67, 200);
+
+}
+
+input {
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: 700;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 100%;
+    border: 1 solid gray;
+}
+
+img {
+    filter: invert();
+    cursor: pointer;
+    background: none;
+}
+
+/* Target the entire scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+    /* Width of the vertical scrollbar */
+    height: 12px;
+    /* Height of the horizontal scrollbar */
+}
+
+/* Target the scrollbar track (the background) */
+::-webkit-scrollbar-track {
+    background: #2c2c2c;
+    /* A dark gray background */
+    border-radius: 10px;
+    display: none;
+}
+
+::-webkit-scrollbar-corner {
+    color: none;
+}
+
+/* Target the draggable handle (the thumb) */
+::-webkit-scrollbar-thumb {
+    background-color: #DA22FF;
+    /* A medium gray for the thumb */
+    /* Rounded corners */
+    border-radius: 10px;
+    /* Creates a nice padding effect */
+}
+
+/* Target the thumb on hover */
+::-webkit-scrollbar-thumb:hover {
+    background-color: #7b999d;
+    /* Lighter gray on hover for feedback */
+}
+
+/* ************************************************************************************************* */
+
+/* Your existing base style for all cards */
+.card1 {
+    /* Add a transition for smooth effects and a transparent border to prevent shifting */
+    transition: all 0.3s ease-in-out;
+    border: 2px solid transparent;
+}
+
+/* Your existing hover style */
+.card1:hover {
+    background-color: #282828;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* ADD THIS NEW CLASS for the selected/active card */
+.active-card {
+    background-color: #282828;
+    /* A darker background */
+    transform: scale(1.02);
+    /* Optional: slightly enlarge the active card */
+}
+
+@media (max-width:900px) {
+    .left {
+        background-color: black;
+        width: 310px;
+        position: absolute;
+        height: 95%;
+        left: -200%;
+        align-items: center;
+        padding: 20px 0px;
+    }
+
+    .cross {
+        display: block;
+        position: absolute;
+        right: 35px;
+        top: 25px;
+    }
+
+    .cards {
+        justify-content: space-evenly;
+    }
+
+    .left div {
+        width: 85%;
+    }
+
+    .menu img,
+    .menuimg div:last-child {
+        display: block;
+    }
+
+    .np1 {
+        display: none;
+    }
+}
+
+@media (max-width:480px) {
+    .cards {
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card1 {
+        width: 100%;
+    }
+
+    button {
+        width: auto;
+    }
+
+}
+@media (max-width:320px) {
+    .np2{
+        display: none;
+    }
+    .credit{
+        font-size: 10px;
+    }
+}
+
+
+.range {
+    position: relative;
+}
+
+#myrange {
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100px;
+    background: transparent;
+    border: none;
+
+}
+
+#myrange::-webkit-slider-runnable-track {
+    height: 5px;
+    background-image: linear-gradient(to right, #8e44ad, #DA22FF);
+    border-radius: 5px;
+}
+
+#myrange::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    margin-top: -5px;
+    width: 15px;
+    height: 15px;
+    background: white;
+    border-radius: 50%;
+}
+
+#splogo {
+    animation: rotate 3s infinite linear;
+}
+
+@keyframes rotate {
+    0% {
+        rotate: 0deg;
+    }
+
+    100% {
+        rotate: 360deg;
+    }
+}

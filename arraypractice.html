@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>arraypractice apna collage</title>
+    <script>
+        let store_companies = ["Bloomberg","Microsoft","Uber","Google","IBM","Netflix"]
+        let store_companies2 = [" Burger king","Dominos","Macdonals","KFC","Spritual tour"]
+        store_companies.shift()
+        console.log(`after removing the first company the store companies are `)
+        console.log(store_companies)
+        console.log(`Removing Uber and adding Ola at its place`)
+        store_companies.splice(1,1,"Ola")
+        console.log(store_companies)
+        console.log(`Adding Amazon at last `)
+        store_companies.push("Amazon")
+        console.log(store_companies)
+    </script>
+</head>
+<body>
+    <h1>Create an array to store companies -> "Bloomberg", "Microsoft", "Uber", "Google", "IBM", "Netflix"</h1>
+    <ol type="a">
+        <li>Remove the first company from the array</li>
+        <li>Remove Uber & Add Ola in its place</li>
+        <li>Add Amazon at the end</li>
+    </ol>
+</body>
+</html>

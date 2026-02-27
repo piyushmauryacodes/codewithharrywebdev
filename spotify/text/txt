@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muniverse - Web Player</title>
+    <script src="script.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar to match the dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121212; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #555; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #888; 
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white h-screen overflow-hidden flex flex-col font-sans">
+
+    <div class="flex h-[88%] w-full gap-2 p-2">
+        
+        <aside class="w-[25%] lg:w-[20%] flex flex-col gap-2 h-full hidden md:flex">
+            
+            <div class="bg-[#121212] rounded-lg p-5 flex flex-col gap-5">
+                <div class="logo flex items-center gap-2 mb-2 cursor-pointer">
+                    <img src="image/favicon.png" class="w-8 h-8" alt="Logo">
+                    <span class="font-bold text-lg">Muniverse</span>
+                </div>
+                <div class="nav-item flex items-center gap-4 text-white font-bold cursor-pointer transition hover:text-white">
+                    <img src="image/home.svg" class="w-6 invert" alt="Home">
+                    <span>Home</span>
+                </div>
+                <div class="nav-item flex items-center gap-4 text-neutral-400 font-bold cursor-pointer transition hover:text-white">
+                    <img src="image/search.svg" class="w-6 invert opacity-70" alt="Search">
+                    <span>Search</span>
+                </div>
+            </div>
+
+            <div class="bg-[#121212] rounded-lg flex-1 overflow-hidden flex flex-col">
+                <div class="flex justify-between items-center p-4 shadow-md z-10">
+                    <div class="flex items-center gap-2 text-neutral-400 hover:text-white transition cursor-pointer">
+                        <img src="image/libraries.svg" class="w-6 invert opacity-70" alt="Lib">
+                        <span class="font-bold text-md">Your Library</span>
+                    </div>
+                    <div class="plus cursor-pointer hover:bg-[#2a2a2a] rounded-full p-1">
+                        <span class="text-2xl text-neutral-400">+</span>
+                    </div>
+                </div>
+
+                <div class="song-list flex-1 overflow-y-auto px-2 pb-2">
+                    <div class="flex flex-col gap-2 mt-2">
+                        </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 bg-gradient-to-b from-[#1f1f1f] to-[#121212] rounded-lg overflow-y-auto relative">
+            
+            <header class="sticky top-0 bg-[#101010]/90 backdrop-blur-md w-full h-16 flex justify-between items-center px-6 z-20">
+                <div class="flex gap-2">
+                    <div class="bg-black/70 rounded-full p-1 cursor-pointer">
+                        <img src="image/previous.svg" class="w-6 rotate-180 invert opacity-60" alt="<">
+                    </div>
+                    <div class="bg-black/70 rounded-full p-1 cursor-pointer">
+                        <img src="image/next.svg" class="w-6 invert opacity-60" alt=">">
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button class="text-neutral-400 font-bold hover:text-white hover:scale-105 transition">Sign up</button>
+                    <button class="bg-white text-black font-bold px-8 py-3 rounded-full hover:scale-105 transition">Log in</button>
+                </div>
+            </header>
+
+            <div class="p-6 pt-2">
+                <h2 class="text-2xl font-bold mb-6 text-white hover:underline cursor-pointer">Song Playlists</h2>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                    
+                    <div class="bg-[#181818] p-4 rounded-lg hover:bg-[#282828] transition duration-300 cursor-pointer group">
+                        <div class="relative mb-4">
+                            <img src="image/Picsart_25-09-09_16-22-02-884.jpg" class="w-full rounded-md shadow-lg" alt="Cover">
+                            <div class="absolute bottom-2 right-2 bg-green-500 rounded-full p-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all shadow-xl">
+                                <img src="image/play.svg" class="w-4 h-4 invert-0" alt="Play">
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-white mb-1 truncate">Chill Pills</h3>
+                        <p class="text-sm text-neutral-400 line-clamp-2">Chill rho mast rho vibes only.</p>
+                    </div>                  
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="h-[12%] bg-black w-full flex items-center px-4 justify-between border-t border-[#2a2a2a] z-50">
+        
+        <div class="w-[30%] flex items-center gap-4">
+            <div class="text-white">
+                <div class="current-song-name font-bold text-sm hover:underline cursor-pointer">Song Name</div>
+                <div class="text-xs text-neutral-400">Artist Info</div>
+            </div>
+        </div>
+
+        <div class="w-[40%] flex flex-col items-center justify-center gap-2">
+            <div class="flex items-center gap-6">
+                 <img src="image/muniverse.svg" class="w-4 opacity-70 hover:opacity-100 cursor-pointer" alt="Shuffle">
+                 
+                 <img id="prev" src="image/previous.svg" class="w-6 invert opacity-70 hover:opacity-100 cursor-pointer" alt="Prev">
+
+                 <div class="bg-white rounded-full p-2 cursor-pointer hover:scale-105 transition">
+                     <img id="play" src="image/play.svg" class="w-5 h-5 invert-0" alt="Play">
+                 </div>
+
+                 <img id="next" src="image/next.svg" class="w-6 invert opacity-70 hover:opacity-100 cursor-pointer" alt="Next">
+
+                 <img src="image/muniverse.svg" class="w-4 opacity-70 hover:opacity-100 cursor-pointer" alt="Loop">
+            </div>
+
+            <div class="w-full flex items-center gap-2 text-xs text-neutral-400 font-mono">
+                <div class="current-time">00:00</div>
+                <input type="range" id="seekbar" value="0" min="0" max="100" 
+                    class="w-full h-1 bg-neutral-600 rounded-lg appearance-none cursor-pointer accent-white hover:accent-green-500">
+                <div class="song-duration">00:00</div>
+            </div>
+        </div>
+
+        <div class="w-[30%] flex justify-end items-center gap-2">
+            <img src="image/volume.svg" class="w-5 invert opacity-70" alt="Vol">
+            <input type="range" class="w-20 h-1 bg-neutral-600 rounded-lg appearance-none cursor-pointer accent-white">
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport", initial-scale=1.0">
+    <title>randomnamegenrator</title>
+    <script>
+        let num = Math.random()
+        let first, secound, Third;
+        console.log(num)
+        if (num > 0.33) {
+            first = "crazy"
+        }
+        if (num < 0.66 && num <= 0.33) {
+            first = "Amazing"
+        }
+        if (num >= 0.66) {
+            first = "Great"
+        }
+        num = Math.random()
+        if (num > 0.33) {
+            secound= "wine"
+        }
+        if (num < 0.66 && num <= 0.33) {
+            secound= "burger"
+        }
+        if (num >= 0.66) {
+            secound= "roll"
+        }
+        num = Math.random()
+        if (num > 0.33) {
+            Third= "corner"
+        }
+        if (num < 0.66 && num <= 0.33) {
+            Third= "point"
+        }
+        if (num >= 0.66) {
+            Third= "spot"
+        }
+        console.log(first,secound,Third)
+    </script>
+</head>
+
+<body>
+    <h1>here is the program to generate random name of a companies.</h1>
+</body>
+
+</html>

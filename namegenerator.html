@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>namegenrator</title>
+</head>
+<body>
+    <h1>Name Generator</h1>
+    <p>here are the some word through which different name can be generated</p>
+    <ul>
+        <li>crazy</li>
+        <li>Amazing</li>
+        <li>fire</li>
+        <li>foods</li>
+        <li>garments</li>
+        <li>Engines</li>
+        <li>Bros</li>
+        <li>Limited</li>
+        <li>Hubs</li>
+    </ul>
+    <p>here is the result</p>
+    <p id="result">the</p>
+    <script>
+        let rand = Math.random()
+        let first, secound, third;
+        if (rand < 0.33) {
+            first = "Carzy"
+
+        }
+        else if (rand < 0.66 && rand >= 0.33) {
+            first = "Amazing"
+        }
+        else {
+            first = "Fire"
+        }
+        console.log(rand)
+        rand = Math.random()
+        if (rand < 0.33) {
+            secound = "Engines"
+        }
+        else if (rand < 0.66 && rand >= 0.33) {
+            secound = "Foods"
+        }
+        else {
+            secound = "Garments"
+        }
+        console.log(rand)
+
+        rand = Math.random()
+
+        if (rand < 0.33) {
+            third = "Bros"
+        }
+        else if (rand < 0.66 && rand >= 0.33) {
+            third = "Limited"
+        }
+        else {
+            third = "Hubs"
+        }
+        console.log(rand)
+        // res=`${first}${secound}${third}`
+    //    alert(res)
+        document.write("the result is ", first+ secound+ third);
+        console.log(first+ secound+ third)
+       
+    </script>
+    <script>
+        let a="piyush";
+        b="maurya";
+       sum=a+b;
+       console.log(sum);
+         document.getElementById("result").innerHTML=sum;    
+   </script>
+</body>
+
+</html>
